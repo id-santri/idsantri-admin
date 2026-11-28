@@ -71,6 +71,8 @@
 			<ReportViewer :url="urlReport" />
 		</q-dialog>
 		<!-- <pre>{{ gt }}</pre> -->
+		<!-- <SuratTugas /> -->
+		<q-btn color="primary" icon="print" label="App" :to="`/print/gt/${id}/app`" target="_blank" />
 	</CardPage>
 </template>
 <script setup>
