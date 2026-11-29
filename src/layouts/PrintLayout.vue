@@ -3,11 +3,14 @@
 		<!-- Toolbar preview global: Muncul di layar, otomatis disembunyikan saat cetak -->
 		<div class="no-print preview-toolbar">
 			<span>{{ title }}</span>
-			<button @click="triggerPrint">Cetak / Simpan PDF</button>
+			<button @click="triggerPrint">
+				<q-icon name="sym_o_print" class="q-mr-sm" />
+				Cetak / Simpan PDF
+			</button>
 		</div>
 
 		<!-- Lembar kertas fisik -->
-		<div class="sheet" style="position: relative">
+		<div class="sheet">
 			<router-view />
 		</div>
 	</div>
@@ -28,7 +31,10 @@ function triggerPrint() {
 /* Aturan ukuran kertas fisik */
 @page {
 	size: A4 portrait;
-	margin: 15mm;
+	margin-left: 15mm;
+	margin-right: 15mm;
+	margin-top: 5mm;
+	margin-bottom: 5mm;
 }
 
 /* Background preview di browser */
@@ -36,7 +42,7 @@ function triggerPrint() {
 	background-color: #f0f0f0;
 	min-height: 100vh;
 	padding: 20px;
-	font-family: Arial, sans-serif;
+	/* font-family: Arial, sans-serif; */
 	color: #1a1a1a;
 	box-sizing: border-box;
 }
@@ -46,10 +52,14 @@ function triggerPrint() {
 	background: white;
 	width: 210mm;
 	min-height: 297mm;
-	margin: 0 auto;
-	padding: 15mm;
 	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 	box-sizing: border-box;
+
+	margin: 0 auto;
+	padding-left: 15mm;
+	padding-right: 15mm;
+	padding-top: 5mm;
+	padding-bottom: 5mm;
 }
 
 /* Toolbar navigasi atas */

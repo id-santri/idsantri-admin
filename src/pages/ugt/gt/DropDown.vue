@@ -18,7 +18,9 @@
 				</q-item-section>
 			</q-item>
 			<q-separator />
-			<q-item v-close-popup @click="null" clickable dense>
+			<!-- <q-btn color="primary" icon="print" label="App" :to="`/print/gt/${id}/app`" target="_blank" /> -->
+
+			<q-item v-close-popup :to="`/print/gt/${gt.id}/app`" target="_blank" clickable dense>
 				<q-item-section avatar>
 					<q-avatar icon="print" color="" text-color="green-10" />
 				</q-item-section>
