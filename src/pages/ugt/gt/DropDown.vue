@@ -25,7 +25,7 @@
 					<q-avatar icon="print" color="" text-color="green-10" />
 				</q-item-section>
 				<q-item-section>
-					<q-item-label>Kredensial Login</q-item-label>
+					<q-item-label>Petunjuk App GT</q-item-label>
 				</q-item-section>
 			</q-item>
 			<q-separator />

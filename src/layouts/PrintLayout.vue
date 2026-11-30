@@ -5,14 +5,14 @@
 			<span>{{ title }}</span>
 			<button @click="triggerPrint">
 				<q-icon name="sym_o_print" class="q-mr-sm" />
-				Cetak / Simpan PDF
+				<span class="tw:font-light"> Cetak / Simpan PDF </span>
 			</button>
 		</div>
 
 		<!-- Lembar kertas fisik -->
-		<div class="sheet">
+		<main class="sheet">
 			<router-view />
-		</div>
+		</main>
 	</div>
 </template>
 

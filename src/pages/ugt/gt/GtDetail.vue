@@ -30,7 +30,7 @@
 						/>
 					</q-toolbar>
 				</q-card-section>
-				<SectionGt :gt="gt" :loading="loading" />
+				<SectionGt :gt="gt" :loading="loading" :loading-otp="loadingOtp" @create-otp="recreateOtp" />
 			</q-card>
 
 			<!-- TABS -->
@@ -90,10 +90,23 @@ import DropDown from './DropDown.vue';
 const route = useRoute();
 const id = route.params.id;
 const loading = ref(false);
+const loadingOtp = ref(false);
 const gt = ref({});
 const crudShow = ref(false);
 const urlReport = ref('');
 const tab = useRouteQuery('tab', null);
+
+const recreateOtp = async () => {
+	try {
+		loadingOtp.value = true;
+		const res = await UgtGt.createOtp(id);
+		if (res) {
+			gt.value = { ...gt.value, ...res.gt };
+		}
+	} finally {
+		loadingOtp.value = false;
+	}
+};
 
 async function loadData() {
 	try {
