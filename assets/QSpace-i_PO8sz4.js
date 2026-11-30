@@ -1,0 +1,1 @@
+import{b as e}from"./runtime-core.esm-bundler-DnVppC3q.js";import{o as t}from"./render-CrAfoMtU.js";var n=t({name:`QSpace`,setup(){let t=e(`div`,{class:`q-space`});return()=>t}});export{n as t};

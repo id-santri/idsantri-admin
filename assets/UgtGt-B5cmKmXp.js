@@ -1,0 +1,1 @@
+import{t as e}from"./ApiCrud-9IVUR67U.js";var t=new class extends e{constructor(){super(`ugt/gt`)}async listTahunAjaran(){return(await this._apiGet({endPoint:`${this._path}/lists/th-ajaran-h`})).data}async createOtp(e){return(await this._apiUpdate({endPoint:`${this._path}/${e}/otp`})).data}};export{t};

@@ -1,0 +1,1 @@
+import{t as e}from"./ApiCrud-9IVUR67U.js";var t=new class extends e{constructor(){super(`lists`)}async getByKey(e){return(await this._apiGet({endPoint:`${this._path}/${e}`})).data}};export{t};
