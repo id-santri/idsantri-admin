@@ -9,6 +9,7 @@ const config = {
 	PWA_NAME: 'Admin Syaichona.id',
 	PWA_SHORT_NAME: 'Admin Syaichona',
 	PWA_DESCRIPTION: 'Aplikasi Syaichona (Admin)',
+	GT_APP_URL: 'https://gt.syaichona.id',
 	MENU: {
 		sekretariat: {
 			alumni: true,

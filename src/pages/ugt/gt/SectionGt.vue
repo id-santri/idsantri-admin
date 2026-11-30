@@ -14,9 +14,7 @@
 					<td class="text-caption text-italic">Santri ID</td>
 					<td>
 						<div class="flex flex-center">
-							<div>
-								{{ gt.santri_id }}
-							</div>
+							{{ gt.santri_id }}
 
 							<q-space />
 							<q-btn class="bg-green-11" icon="info" glossy round dense :to="`/santri/${gt.santri_id}`" />
@@ -41,7 +39,22 @@
 				</tr>
 				<tr v-if="!!isDev">
 					<td class="text-caption text-italic">OTP</td>
-					<td>{{ gt.otp }}</td>
+					<td>
+						<div class="flex flex-center">
+							{{ gt.otp }}
+							<q-space />
+							<q-btn
+								class="bg-green-11"
+								icon="sym_o_rule_settings"
+								glossy
+								round
+								dense
+								:loading="loadingOtp"
+								:disable="loadingOtp"
+								@click="$emit('createOtp')"
+							/>
+						</div>
+					</td>
 				</tr>
 			</tbody>
 		</q-markup-table>
@@ -54,6 +67,7 @@ import config from 'src/config';
 defineProps({
 	gt: { type: Object, required: true },
 	loading: { type: Boolean },
+	loadingOtp: { type: Boolean },
 });
 
 const isDev = config.BRAND == 'demo' || config.BRAND == 'local';

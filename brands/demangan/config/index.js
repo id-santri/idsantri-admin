@@ -9,6 +9,7 @@ const config = {
 	PWA_NAME: 'Admin Demangan.id',
 	PWA_SHORT_NAME: 'Admin Demangan',
 	PWA_DESCRIPTION: 'Aplikasi Demangan (Admin)',
+	GT_APP_URL: '',
 	MENU: {
 		sekretariat: {
 			alumni: true,
