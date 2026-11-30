@@ -43,7 +43,7 @@
 					</div>
 
 					<!-- APP -->
-					<div>
+					<div class="">
 						<p class="tw:mb-3 tw:text-base tw:text-slate-900">Panduan</p>
 						<ol
 							class="tw:list-decimal tw:list-outside tw:space-y-2 tw:pl-5 tw:text-sm tw:leading-relaxed tw:text-slate-700"
@@ -59,36 +59,39 @@
 								Masuk ke halaman
 								<span class="tw:font-semibold tw:text-slate-900">Daftar / Registrasi</span>
 							</li>
-							<li>
+							<li class="">
 								Gunakan data berikut untuk mendaftar:
 								<ul
-									class="tw:mt-2 tw:list-disc tw:list-outside tw:space-y-1.5 tw:rounded-md tw:border tw:border-slate-200 tw:p-3 tw:pl-8 tw:text-slate-700"
+									class="tw:flex tw:items-center tw:justify-between tw:mt-2 tw:list-disc tw:list-outside tw:space-y-1.5 tw:rounded-md tw:border tw:border-slate-200 tw:p-3 tw:pl-8 tw:text-slate-700"
 								>
-									<li>
-										GT ID:
-										<code
-											class="tw:rounded tw:tracking-wider tw:font-semibold tw:bg-white tw:border tw:border-slate-200 tw:px-1.5 tw:py-0.5 tw:font-mono tw:text-[13px] tw:text-slate-900"
-											>{{
-												gt?.id
-													? gt.id
-															.toString()
-															.replace(/(.{4})/g, '$1 ')
-															.trim()
-													: ''
-											}}</code
-										>
-									</li>
-									<li>
-										Token/OTP:
-										<code
-											class="tw:rounded tw:tracking-widest tw:font-semibold tw:bg-white tw:border tw:border-slate-200 tw:px-1.5 tw:py-0.5 tw:font-mono tw:text-[13px] tw:text-slate-900"
-											>{{ gt.otp }}</code
-										>
-									</li>
-									<li>
-										Email:
-										<span class="tw:italic tw:text-slate-500">(masukkan email aktif kamu)</span>
-									</li>
+									<div>
+										<li>
+											GT ID:
+											<code
+												class="tw:rounded tw:tracking-wider tw:font-semibold tw:bg-white tw:border tw:border-slate-200 tw:px-1.5 tw:py-0.5 tw:font-mono tw:text-[13px] tw:text-slate-900"
+												>{{
+													gt?.id
+														? gt.id
+																.toString()
+																.replace(/(.{4})/g, '$1 ')
+																.trim()
+														: ''
+												}}</code
+											>
+										</li>
+										<li>
+											Token/OTP:
+											<code
+												class="tw:rounded tw:tracking-widest tw:font-semibold tw:bg-white tw:border tw:border-slate-200 tw:px-1.5 tw:py-0.5 tw:font-mono tw:text-[13px] tw:text-slate-900"
+												>{{ gt.otp }}</code
+											>
+										</li>
+										<li>
+											Email:
+											<span class="tw:italic tw:text-slate-500">(masukkan email aktif kamu)</span>
+										</li>
+									</div>
+									<img :src="qrcode" alt="QR Code" style="width: 2.5cm" />
 								</ul>
 							</li>
 							<li>Jika sukses, masuk halaman login</li>
@@ -118,10 +121,12 @@ import ReportHeader from './_ReportHeader.vue';
 import ReportFooter from './_ReportFooter.vue';
 import UgtGt from 'src/models/UgtGt.js';
 import config from 'src/config';
+import { useQRCode } from '@vueuse/integrations/useQRCode';
 
 const route = useRoute();
 const loading = ref(true);
 const gt = ref({});
+const qrcode = useQRCode(config.GT_APP_URL + '/register', { margin: 1 });
 
 const setTitle = inject('setTitle');
 onMounted(() => setTitle('GT App'));
