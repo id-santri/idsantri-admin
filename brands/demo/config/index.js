@@ -9,6 +9,7 @@ const config = {
 	PWA_NAME: 'ID Santri (Admin)',
 	PWA_SHORT_NAME: 'Admin IDSantri',
 	PWA_DESCRIPTION: 'Aplikasi ID Santri (Admin)',
+	GT_APP_URL: 'https://idsantri-gt.netlify.app',
 	MENU: {
 		sekretariat: {
 			alumni: true,

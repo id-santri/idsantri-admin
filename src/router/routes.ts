@@ -133,6 +133,20 @@ const routes: RouteRecordRaw[] = [
 		],
 	},
 
+	// layout print
+
+	{
+		path: '/print',
+		name: 'print',
+		component: () => import('layouts/PrintLayout.vue'),
+		children: [
+			{
+				path: 'gt/:id/app',
+				component: () => import('pages/reports/GtApp.vue'),
+			},
+		],
+	},
+
 	// Always leave this as last one,
 	// but you can also remove it
 	{
