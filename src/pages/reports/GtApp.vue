@@ -12,7 +12,7 @@
 			<div v-else class="tw:p-4 tw:flex tw:flex-col tw:gap-y-4">
 				<!-- DATA -->
 				<div>
-					<p class="tw:mb-3 tw:text-base tw:text-slate-900">Data Diri</p>
+					<p class="tw:mb-3 tw:text-base tw:text-slate-900 tw:font-semibold">Data Diri</p>
 					<q-markup-table class="tw:w-full tw:table-fixed" bordered flat dense>
 						<tbody>
 							<tr>
@@ -41,7 +41,7 @@
 
 				<!-- Registrasi-->
 				<div class="">
-					<p class="tw:mb-3 tw:text-base tw:text-slate-900">Panduan Registrasi</p>
+					<p class="tw:mb-3 tw:text-base tw:text-slate-900 tw:font-semibold">Panduan Registrasi</p>
 					<ol
 						class="tw:list-decimal tw:list-outside tw:space-y-2 tw:pl-5 tw:text-sm tw:leading-relaxed tw:text-slate-700"
 					>
@@ -98,7 +98,7 @@
 
 				<!-- Login -->
 				<div class="">
-					<p class="tw:mb-3 tw:text-base tw:text-slate-900">Panduan Login</p>
+					<p class="tw:mb-3 tw:text-base tw:text-slate-900 tw:font-semibold">Panduan Login</p>
 					<ol
 						class="tw:list-decimal tw:list-outside tw:space-y-2 tw:pl-5 tw:text-sm tw:leading-relaxed tw:text-slate-700"
 					>
