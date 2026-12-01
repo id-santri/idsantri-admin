@@ -8,8 +8,12 @@
 				/>
 			</div>
 			<div class="">
-				<p class="tw:font-bold">{{ profile?.pesantren ? profile.pesantren[0] : config.INS_DESC }}</p>
-				<p class="tw:text-2xl">{{ profile?.pesantren ? profile.pesantren[1] : config.INS_NAME }}</p>
+				<p class="tw:font-semibold tw:uppercase tw:tracking-wide">
+					{{ profile?.pesantren ? profile.pesantren[0] : config.INS_DESC }}
+				</p>
+				<p class="tw:text-3xl tw:font-light tw:h-7 tw:leading-7">
+					{{ profile?.pesantren ? profile.pesantren[1] : config.INS_NAME }}
+				</p>
 				<p class="tw:text-sm tw:font-light">
 					{{ profile?.alamat ? `${profile.alamat[0]} ${profile.alamat[1]}` : '-' }}
 				</p>

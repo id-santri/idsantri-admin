@@ -1,5 +1,14 @@
 <template>
-	<q-btn-dropdown color="green-11" outline label="Cetak" class="q-px-sm" dense no-caps aria-haspopup="menu">
+	<q-btn-dropdown
+		color="green-11"
+		outline
+		label="File"
+		class="q-px-sm"
+		dense
+		no-caps
+		aria-haspopup="menu"
+		icon="print"
+	>
 		<q-list role="menu">
 			<q-item v-close-popup @click="$emit('viewSuratTugas')" clickable dense>
 				<q-item-section avatar>
