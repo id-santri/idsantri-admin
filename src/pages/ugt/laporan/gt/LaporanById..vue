@@ -68,79 +68,90 @@
 						>)
 					</q-card-section>
 					<q-card-section class="q-pa-sm">
-						<ul class="tw:list-disc tw:pl-4">
+						<ul class="tw:list-disc tw:ml-5 tw:space-y-2 tw:marker:text-blue-600 tw:text-[15px]">
 							<li>
 								Tanggal:
 								<span class="api-value">{{ formatDate(laporan.created_at, 'dd MMMM yyyy') }}</span>
 								|
 								<span class="api-value">{{ bacaHijri(masehiToHijri(laporan.created_at)) }}</span>
 							</li>
-							<li>
-								Menjadi Wali Kelas:
-								<ul class="">
-									<li v-for="(w, i) in laporan.wali_kelas" :key="i" class="api-value">
-										&mdash;
-										<span class="text-italic text-caption">Tingkat:</span> {{ w.tingkat }},
-										<span class="text-italic text-caption">Kelas:</span> {{ w.kelas }},
-										<span class="text-italic text-caption">Murid:</span> {{ w.sex_murid }}
-									</li>
-								</ul>
-							</li>
-							<li>
-								Menjadi Guru Fan:
-								<ul class="">
-									<li v-for="(w, i) in laporan.guru_fan" :key="i" class="api-value">
-										&mdash;
-										<span class="text-italic text-caption">Tingkat:</span> {{ w.tingkat }},
-										<span class="text-italic text-caption">Kelas:</span> {{ w.kelas }},
-										<span class="text-italic text-caption">Murid:</span> {{ w.sex_murid }}
-									</li>
-								</ul>
-							</li>
-							<li>
-								Absen (Ketidakhadiran):
-								<ul class="">
-									<li v-for="(w, i) in laporan.absen" :key="i" class="api-value">
-										&mdash; {{ snakeToTitleCase(i) }}: {{ w }} hari
-									</li>
-								</ul>
-							</li>
+
+							<!-- Diniyah -->
+							<ListMengajar
+								title="Diniyah"
+								:mengajar="laporan?.diniyah_mengajar"
+								:bisyarah="laporan?.diniyah_bisyarah"
+							/>
+
+							<!-- Formal -->
+							<ListMengajar
+								title="Formal"
+								:mengajar="laporan?.formal_mengajar"
+								:bisyarah="laporan?.formal_bisyarah"
+							/>
+
 							<li>
 								Kegiatan Tambahan (non-madrasah):
 								<ul class="">
-									<li v-for="(w, i) in laporan.kegiatan" :key="i" class="api-value">
-										&mdash; {{ snakeToTitleCase(i) }}: {{ w }}
+									<li v-for="(w, i) in laporan.kegiatan_tambahan" :key="i" class="api-value">
+										<span class="text-caption text-italic">
+											&mdash; {{ snakeToTitleCase(i) }}:
+										</span>
+										<span>
+											{{ w }}
+										</span>
+									</li>
+								</ul>
+							</li>
+							<li>
+								Fasilitas:
+								<ul class="">
+									<li
+										v-for="(val, i) in laporan.fasilitas"
+										:key="i"
+										class="api-value tw:flex tw:items-center tw:gap-3"
+									>
+										<span
+											class="text-caption text-italic tw:inline-block tw:shrink-0 tw:w-16 tw:overflow-hidden tw:whitespace-nowrap tw:text-ellipsis"
+										>
+											&mdash; {{ snakeToTitleCase(i) }}:
+										</span>
+										<q-rating :model-value="val" readonly color="orange-10" />
 									</li>
 								</ul>
 							</li>
 							<li>
 								Hubungan dengan:
 								<ul class="">
-									<li v-for="(w, i) in laporan.hubungan" :key="i" class="api-value">
-										&mdash; {{ snakeToTitleCase(i).toUpperCase() }}: {{ w }}
+									<li
+										v-for="(val, i) in laporan.hubungan"
+										:key="i"
+										class="api-value tw:flex tw:items-center tw:gap-3"
+									>
+										<span
+											class="text-caption text-italic tw:inline-block tw:shrink-0 tw:w-16 tw:overflow-hidden tw:whitespace-nowrap tw:text-ellipsis"
+										>
+											&mdash; {{ snakeToTitleCase(i)?.toUpperCase() }}:
+										</span>
+										<q-rating :model-value="val" readonly color="orange-10" />
 									</li>
 								</ul>
 							</li>
 							<li>
-								Bisyarah:
+								Absensi (Ketidakhadiran):
 								<ul class="">
-									<li class="api-value">
-										&mdash; Nominal: {{ laporan?.bisyarah?.nominal?.toRupiah() }}
-									</li>
-									<li class="api-value">
-										&mdash; Tepat Waktu: {{ laporan?.bisyarah?.tepat_waktu ? 'Ya' : 'Tidak' }}
-									</li>
-									<li class="api-value">
-										&mdash; Tanggal Terima:
-										{{ formatDate(laporan?.bisyarah?.tgl_terima, 'dd MMMM yyyy') }} |
-										{{ bacaHijri(masehiToHijri(laporan?.bisyarah?.tgl_terima)) }}
+									<li v-for="(w, i) in laporan.absensi" :key="i" class="api-value">
+										<span class="text-caption text-italic">
+											&mdash; {{ snakeToTitleCase(i) }}:
+										</span>
+										<span> {{ w }} hari </span>
 									</li>
 								</ul>
 							</li>
 							<li>
-								Usul dan Saran:
+								Keterangan Tambahan:
 								<ul class="">
-									<li class="api-value">&mdash; {{ laporan.usul_saran }}</li>
+									<li class="api-value">&mdash; {{ laporan.catatan }}</li>
 								</ul>
 							</li>
 						</ul>
@@ -157,6 +168,7 @@ import { snakeToTitleCase } from 'src/utils/format-text';
 import { bacaHijri, masehiToHijri } from 'src/utils/hijri';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
+import ListMengajar from './ListMengajar.vue';
 
 const { params } = useRoute();
 const gt = ref({});
