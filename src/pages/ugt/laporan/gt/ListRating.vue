@@ -28,11 +28,14 @@ const props = defineProps({
 	},
 });
 
-const { pjgt, ...rest } = props.objLaporan;
 const laporan = computed(() => {
 	const map = Object.fromEntries(
 		Object.entries(props.objLaporan).map(([key, value]) => {
-			key == 'mck' || key == 'pjgt' ? (key = key.toUpperCase()) : (key = snakeToTitleCase(key));
+			if (key == 'mck' || key == 'pjgt') {
+				key = key.toUpperCase();
+			} else {
+				key = snakeToTitleCase(key);
+			}
 			return [key, value];
 		}),
 	);
