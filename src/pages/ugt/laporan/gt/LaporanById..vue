@@ -68,7 +68,7 @@
 						>)
 					</q-card-section>
 					<q-card-section class="q-pa-sm">
-						<ul class="tw:list-disc tw:ml-5 tw:space-y-4 tw:marker:text-blue-600 tw:text-[15px]">
+						<ul class="tw:list-disc tw:ml-5 tw:space-y-2 tw:marker:text-blue-600 tw:text-[15px]">
 							<li>
 								Tanggal:
 								<span class="api-value">{{ formatDate(laporan.created_at, 'dd MMMM yyyy') }}</span>
@@ -106,26 +106,34 @@
 							<li>
 								Fasilitas:
 								<ul class="">
-									<li v-for="(w, i) in laporan.fasilitas" :key="i" class="api-value">
-										<span class="text-caption text-italic">
+									<li
+										v-for="(val, i) in laporan.fasilitas"
+										:key="i"
+										class="api-value tw:flex tw:items-center tw:gap-3"
+									>
+										<span
+											class="text-caption text-italic tw:inline-block tw:shrink-0 tw:w-16 tw:overflow-hidden tw:whitespace-nowrap tw:text-ellipsis"
+										>
 											&mdash; {{ snakeToTitleCase(i) }}:
 										</span>
-										<span>
-											{{ w }}
-										</span>
+										<q-rating :model-value="val" readonly color="orange-10" />
 									</li>
 								</ul>
 							</li>
 							<li>
 								Hubungan dengan:
 								<ul class="">
-									<li v-for="(w, i) in laporan.hubungan" :key="i" class="api-value">
-										<span class="text-caption text-italic">
+									<li
+										v-for="(val, i) in laporan.hubungan"
+										:key="i"
+										class="api-value tw:flex tw:items-center tw:gap-3"
+									>
+										<span
+											class="text-caption text-italic tw:inline-block tw:shrink-0 tw:w-16 tw:overflow-hidden tw:whitespace-nowrap tw:text-ellipsis"
+										>
 											&mdash; {{ snakeToTitleCase(i)?.toUpperCase() }}:
 										</span>
-										<span>
-											{{ w }}
-										</span>
+										<q-rating :model-value="val" readonly color="orange-10" />
 									</li>
 								</ul>
 							</li>
