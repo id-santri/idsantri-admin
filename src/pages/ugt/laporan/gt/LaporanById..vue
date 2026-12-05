@@ -61,11 +61,11 @@
 			<q-card-section class="q-pa-sm">
 				<q-card bordered flat>
 					<CardLoading :showing="loading" />
-					<q-card-section class="q-pa-sm bg-green-1 text-green-10">
-						Laporan ke-<span class="api-value">{{ config.laporan_ke }}</span> (<span class="api-value">{{
-							config.bulan_hijri
-						}}</span
-						>)
+					<q-card-section
+						class="q-pa-sm bg-green-1 text-green-10 flex items-center justify-between tw:font-medium"
+					>
+						<div>Laporan ke-{{ config.laporan_ke }} ({{ config.bulan_hijri }})</div>
+						<div class="api-value">#{{ config.id }}</div>
 					</q-card-section>
 					<q-card-section class="q-pa-sm">
 						<ul class="tw:list-disc tw:ml-5 tw:space-y-2 tw:marker:text-blue-600 tw:text-[15px]">
@@ -91,7 +91,7 @@
 							/>
 
 							<li>
-								Kegiatan Tambahan (non-madrasah):
+								Kegiatan Tambahan (non-madrasah)
 								<ul class="">
 									<li v-for="(w, i) in laporan.kegiatan_tambahan" :key="i" class="api-value">
 										<span class="text-caption text-italic">
@@ -103,42 +103,12 @@
 									</li>
 								</ul>
 							</li>
+
+							<ListRating :obj-laporan="laporan.fasilitas" title="Fasilitas" />
+							<ListRating :obj-laporan="laporan.hubungan" title="Hubungan dengan" />
+
 							<li>
-								Fasilitas:
-								<ul class="">
-									<li
-										v-for="(val, i) in laporan.fasilitas"
-										:key="i"
-										class="api-value tw:flex tw:items-center tw:gap-3"
-									>
-										<span
-											class="text-caption text-italic tw:inline-block tw:shrink-0 tw:w-16 tw:overflow-hidden tw:whitespace-nowrap tw:text-ellipsis"
-										>
-											&mdash; {{ snakeToTitleCase(i) }}:
-										</span>
-										<q-rating :model-value="val" readonly color="orange-10" />
-									</li>
-								</ul>
-							</li>
-							<li>
-								Hubungan dengan:
-								<ul class="">
-									<li
-										v-for="(val, i) in laporan.hubungan"
-										:key="i"
-										class="api-value tw:flex tw:items-center tw:gap-3"
-									>
-										<span
-											class="text-caption text-italic tw:inline-block tw:shrink-0 tw:w-16 tw:overflow-hidden tw:whitespace-nowrap tw:text-ellipsis"
-										>
-											&mdash; {{ snakeToTitleCase(i)?.toUpperCase() }}:
-										</span>
-										<q-rating :model-value="val" readonly color="orange-10" />
-									</li>
-								</ul>
-							</li>
-							<li>
-								Absensi (Ketidakhadiran):
+								Absensi (Ketidakhadiran)
 								<ul class="">
 									<li v-for="(w, i) in laporan.absensi" :key="i" class="api-value">
 										<span class="text-caption text-italic">
@@ -149,7 +119,7 @@
 								</ul>
 							</li>
 							<li>
-								Keterangan Tambahan:
+								Keterangan Tambahan
 								<ul class="">
 									<li class="api-value">&mdash; {{ laporan.catatan }}</li>
 								</ul>
@@ -169,6 +139,7 @@ import { bacaHijri, masehiToHijri } from 'src/utils/hijri';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import ListMengajar from './ListMengajar.vue';
+import ListRating from './ListRating.vue';
 
 const { params } = useRoute();
 const gt = ref({});

@@ -1,16 +1,23 @@
 <template>
 	<li>
 		<span class="tw">{{ title }}</span>
-		<ul class="tw:list-[circle] tw:ml-6 tw:pl-4">
+		<ul class="tw:list-[circle] tw:ml-4 tw:pl-4">
 			<li>
 				<span class="">Mengajar</span>
 
 				<ul class="tw:list-none">
 					<template v-if="mengajar?.length">
-						<li v-for="(item, index) in mengajar" :key="'diniyah-' + (item.id ?? index)" class="">
+						<li v-for="(item, index) in mengajar" :key="item.id ?? index" class="">
 							<ul class="tw:list-none">
 								<li>
-									&mdash; {{ item.status }} | {{ item.tingkat }} | {{ item.kelas }} |
+									&mdash;
+									<span class="text-caption text-italic text-green-4">Status:</span>
+									{{ item.status }} |
+									<span class="text-caption text-italic text-green-4">Tingkat:</span>
+									{{ item.tingkat }} |
+									<span class="text-caption text-italic text-green-4">Kelas:</span>
+									{{ item.kelas }} |
+									<span class="text-caption text-italic text-green-4">Jenis Murid:</span>
 									{{ item.sex_murid }}
 								</li>
 							</ul>
@@ -22,7 +29,7 @@
 				</ul>
 			</li>
 			<li>
-				Bisyarah:
+				Bisyarah
 				<ul class="">
 					<template v-if="bisyarah">
 						<li class="api-value">
