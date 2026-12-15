@@ -65,7 +65,16 @@
 						class="q-pa-sm bg-green-1 text-green-10 flex items-center justify-between tw:font-medium"
 					>
 						<div>Laporan ke-{{ config.laporan_ke }} ({{ config.bulan_hijri }})</div>
-						<div class="api-value">#{{ config.id }}</div>
+						<div class="api-value">
+							<q-btn
+								:label="`#${config.id ?? 'id'}`"
+								outline
+								dense
+								no-caps
+								class="q-px-sm"
+								:to="`/ugt/laporan/gt?config_id=${config.id}`"
+							/>
+						</div>
 					</q-card-section>
 					<q-card-section class="q-pa-sm">
 						<ul class="tw:list-disc tw:ml-5 tw:space-y-2 tw:marker:text-blue-600 tw:text-[15px]">
@@ -110,18 +119,24 @@
 							<li>
 								Absensi (Ketidakhadiran)
 								<ul class="">
-									<li v-for="(w, i) in laporan.absensi" :key="i" class="api-value">
-										<span class="text-caption text-italic">
+									<li
+										v-for="(w, i) in laporan.absensi"
+										:key="i"
+										class="api-value tw:flex tw:items-center tw:gap-2"
+									>
+										<span
+											class="text-caption text-italic tw:inline-block tw:shrink-0 tw:w-28 tw:overflow-hidden tw:whitespace-nowrap tw:text-ellipsis"
+										>
 											&mdash; {{ snakeToTitleCase(i) }}:
 										</span>
-										<span> {{ w }} hari </span>
+										<span class="tw:inline-block"> {{ w }} hari </span>
 									</li>
 								</ul>
 							</li>
 							<li>
 								Keterangan Tambahan
 								<ul class="">
-									<li class="api-value">&mdash; {{ laporan.catatan }}</li>
+									<li class="api-value text-caption">&mdash; {{ laporan.catatan }}</li>
 								</ul>
 							</li>
 						</ul>

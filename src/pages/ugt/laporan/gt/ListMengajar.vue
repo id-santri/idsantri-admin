@@ -32,19 +32,34 @@
 				Bisyarah
 				<ul class="">
 					<template v-if="bisyarah">
-						<li class="api-value">
-							<span class="text-caption text-italic">&mdash; Nominal:</span>
-							{{ bisyarah?.nominal?.toRupiah() }}
+						<li class="tw:flex tw:items-center tw:gap-2">
+							<span
+								class="text-caption text-italic tw:inline-block tw:shrink-0 tw:w-28 tw:overflow-hidden tw:whitespace-nowrap tw:text-ellipsis"
+								>&mdash; Nominal:
+							</span>
+							<span class="tw:inline-block">
+								{{ bisyarah?.nominal?.toRupiah() }}
+							</span>
 						</li>
-						<li class="api-value">
-							<span class="text-caption text-italic">&mdash; Tepat Waktu:</span>
-							{{ bisyarah?.tepat_waktu ? 'Ya' : 'Tidak' }}
+						<li class="tw:flex tw:items-center tw:gap-2">
+							<span
+								class="text-caption text-italic tw:inline-block tw:shrink-0 tw:w-28 tw:overflow-hidden tw:whitespace-nowrap tw:text-ellipsis"
+								>&mdash; Tepat Waktu:
+							</span>
+							<span class="tw:inline-block">
+								{{ bisyarah?.tepat_waktu ? 'Ya' : 'Tidak' }}
+							</span>
 						</li>
-						<li class="api-value">
-							<span class="text-caption text-italic">&mdash; Tanggal Terima:</span>
-							{{ formatDate(bisyarah?.tgl_terima, 'dd MMMM yyyy') }}
-							|
-							{{ bacaHijri(masehiToHijri(bisyarah?.tgl_terima)) }}
+						<li class="tw:flex tw:items-center tw:gap-2">
+							<span
+								class="text-caption text-italic tw:inline-block tw:shrink-0 tw:w-28 tw:overflow-hidden tw:whitespace-nowrap tw:text-ellipsis"
+								>&mdash; Tanggal Terima:
+							</span>
+							<span class="tw:inline-block">
+								{{ formatDate(bisyarah?.tgl_terima, 'dd MMMM yyyy') }}
+								|
+								{{ bacaHijri(masehiToHijri(bisyarah?.tgl_terima)) }}
+							</span>
 						</li>
 					</template>
 					<template v-else>
