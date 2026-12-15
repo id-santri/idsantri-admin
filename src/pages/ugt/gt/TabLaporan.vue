@@ -38,14 +38,12 @@
 						}}</q-item-label>
 					</q-item-section>
 					<q-item-section avatar>
-						<q-btn
-							icon="info"
-							round
-							outline
-							:glossy="!!lapor.id"
-							:disable="!lapor.id"
-							:to="`/ugt/laporan/gt/${lapor.id}`"
-						/>
+						<template v-if="lapor.id">
+							<q-btn icon="info" round outline glossy :to="`/ugt/laporan/gt/${lapor.id}`" />
+						</template>
+						<template v-else>
+							<q-btn icon="clear" round outline disable color="negative" />
+						</template>
 					</q-item-section>
 				</q-item>
 			</template>

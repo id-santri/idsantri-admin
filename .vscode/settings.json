@@ -15,7 +15,7 @@
 	"eslint.format.enable": false,
 	"js/ts.tsdk.path": "node_modules/typescript/lib",
 	"html-css-class-completion.remoteStyleSheets": [
-		"https://cdn.jsdelivr.net/npm/quasar@2.21.2/dist/quasar.prod.css"
+		"https://cdn.jsdelivr.net/npm/quasar@2.24.0/dist/quasar.prod.css"
 	],
 	"editor.formatOnPaste": true,
 	"[vue]": {
