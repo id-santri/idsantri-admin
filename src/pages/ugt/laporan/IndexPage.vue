@@ -1,6 +1,17 @@
 <template>
 	<CardPage>
 		<CardHeader title="Modul Laporan" :show-reload="false">
+			<template #buttons v-if="$route.path != '/ugt/laporan/config'">
+				<q-btn
+					:to="{ path: '/ugt/laporan/config' }"
+					label="Pengaturan"
+					no-caps
+					dense
+					class="q-px-sm"
+					outline
+					icon="settings"
+				/>
+			</template>
 			<!-- <template #buttons>
 				<q-tabs no-caps class="shadow-2 bg-green-9" dense rounded shrink stretch>
 					<q-route-tab :to="{ path: 'config' }" replace label="Pengaturan" />
