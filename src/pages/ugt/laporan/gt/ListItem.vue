@@ -8,7 +8,12 @@
 				>
 					&mdash; {{ index }}:
 				</span>
-				<q-rating :model-value="val" readonly color="orange-10" />
+				<template v-if="component == 'rating'">
+					<q-rating :model-value="val" readonly color="orange-10" />
+				</template>
+				<template v-else-if="component == 'span'">
+					<span class="tw:inline-block"> {{ val }} {{ unit }}</span>
+				</template>
 			</li>
 		</ul>
 	</li>
@@ -25,6 +30,14 @@ const props = defineProps({
 	objLaporan: {
 		type: Object,
 		default: () => ({}),
+	},
+	component: {
+		type: String,
+		default: 'span',
+	},
+	unit: {
+		type: String,
+		default: () => '',
 	},
 });
 
