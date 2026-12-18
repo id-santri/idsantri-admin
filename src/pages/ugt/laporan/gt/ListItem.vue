@@ -4,7 +4,7 @@
 		<ul class="">
 			<li v-for="(val, index) in laporan" :key="index" class="tw:flex tw:items-center tw:gap-2">
 				<span
-					class="text-caption text-italic tw:inline-block tw:shrink-0 tw:w-28 tw:overflow-hidden tw:whitespace-nowrap tw:text-ellipsis"
+					class="text-caption text-italic tw:inline-block tw:shrink-0 tw:w-32 tw:overflow-hidden tw:whitespace-nowrap tw:text-ellipsis"
 				>
 					&mdash; {{ index }}:
 				</span>
