@@ -102,42 +102,20 @@
 							<li>
 								Kegiatan Tambahan (non-madrasah)
 								<ul class="">
-									<li v-for="(w, i) in laporan.kegiatan_tambahan" :key="i" class="api-value">
-										<span class="text-caption text-italic">
-											&mdash; {{ snakeToTitleCase(i) }}:
-										</span>
-										<span>
-											{{ w }}
-										</span>
+									<li v-for="i in laporan.kegiatan" :key="i.id" class="api-value">
+										<span class=""> &mdash; {{ i.nama }}</span>
+										<span class="text-caption text-italic"> ({{ i.siklus }}) </span>
 									</li>
 								</ul>
 							</li>
 
-							<ListRating :obj-laporan="laporan.fasilitas" title="Fasilitas" />
-							<ListRating :obj-laporan="laporan.hubungan" title="Hubungan dengan" />
+							<ListItem :obj-laporan="laporan.fasilitas" title="Fasilitas" component="rating" />
+							<ListItem :obj-laporan="laporan.hubungan" title="Hubungan dengan" component="rating" />
+							<ListItem :obj-laporan="laporan.absensi" title="Absensi (Ketidakhadiran)" unit="hari" />
 
-							<li>
-								Absensi (Ketidakhadiran)
-								<ul class="">
-									<li
-										v-for="(w, i) in laporan.absensi"
-										:key="i"
-										class="api-value tw:flex tw:items-center tw:gap-2"
-									>
-										<span
-											class="text-caption text-italic tw:inline-block tw:shrink-0 tw:w-28 tw:overflow-hidden tw:whitespace-nowrap tw:text-ellipsis"
-										>
-											&mdash; {{ snakeToTitleCase(i) }}:
-										</span>
-										<span class="tw:inline-block"> {{ w }} hari </span>
-									</li>
-								</ul>
-							</li>
 							<li>
 								Keterangan Tambahan
-								<ul class="">
-									<li class="api-value text-caption">&mdash; {{ laporan.catatan }}</li>
-								</ul>
+								<div class="api-value text-caption">&mdash; {{ laporan.catatan }}</div>
 							</li>
 						</ul>
 					</q-card-section>
@@ -149,12 +127,11 @@
 <script setup>
 import UgtLaporanGt from 'src/models/UgtLaporanGt';
 import { formatDate } from 'src/utils/format-date';
-import { snakeToTitleCase } from 'src/utils/format-text';
 import { bacaHijri, masehiToHijri } from 'src/utils/hijri';
 import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import ListMengajar from './ListMengajar.vue';
-import ListRating from './ListRating.vue';
+import ListItem from './ListItem.vue';
 
 const { params } = useRoute();
 const gt = ref({});
