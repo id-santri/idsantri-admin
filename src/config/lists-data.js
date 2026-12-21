@@ -120,7 +120,21 @@ const data = [
 	},
 	{
 		url: 'tatib-santri',
-		label: 'Tatib Santri',
+		label: 'Tata Tertib Santri',
+		columns: ['Pasal', 'Teks Tatib'],
+		protected: false,
+		sort: 'asc',
+	},
+	{
+		url: 'tatib-gt',
+		label: 'Tata Tertib GT',
+		columns: ['Pasal', 'Teks Tatib'],
+		protected: false,
+		sort: 'asc',
+	},
+	{
+		url: 'tatib-pjgt',
+		label: 'Tata Tertib PJGT',
 		columns: ['Pasal', 'Teks Tatib'],
 		protected: false,
 		sort: 'asc',
