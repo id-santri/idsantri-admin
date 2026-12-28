@@ -52,7 +52,7 @@
 	<!-- <pre>{{ laporan[0] }}</pre> -->
 </template>
 <script setup>
-import UgtLaporanGt from 'src/models/UgtLaporanGt';
+import UgtLaporan from 'src/models/UgtLaporan';
 import { formatDate } from 'src/utils/format-date';
 import { masehiToHijriFormat } from 'src/utils/hijri';
 import { onMounted, ref } from 'vue';
@@ -69,7 +69,7 @@ async function getLaporan() {
 	if (!props.gtId) return;
 	try {
 		loading.value = true;
-		const resData = await UgtLaporanGt.getAllByGt(props.gtId);
+		const resData = await UgtLaporan.getAllByGt(props.gtId);
 		if (resData) {
 			laporan.value = resData.laporan;
 		}

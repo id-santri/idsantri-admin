@@ -32,8 +32,8 @@ export default [
 		redirect: (to: RouteLocation): string => to.fullPath + '/config',
 		children: [
 			{
-				path: 'gt',
-				component: (): Component => import('src/pages/ugt/laporan/gt/LaporanPage.vue'),
+				path: ':config_id',
+				component: (): Component => import('src/pages/ugt/laporan/gt-pjgt/LaporanByConfig.vue'),
 			},
 			{
 				path: 'config',
@@ -42,7 +42,7 @@ export default [
 		],
 	},
 	{
-		path: 'laporan/gt/:id',
-		component: (): Component => import('src/pages/ugt/laporan/gt/LaporanById..vue'),
+		path: 'laporan/:config_id/gt/:gt_id',
+		component: (): Component => import('src/pages/ugt/laporan/gt-pjgt/LaporanByGt.vue'),
 	},
 ];

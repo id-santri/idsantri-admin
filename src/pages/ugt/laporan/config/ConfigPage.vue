@@ -32,15 +32,7 @@
 		<template #body-cell-id="props">
 			<td class="text-center tw:flex tw:gap-x-2 tw:items-center tw:justify-center">
 				<q-btn no-caps dense flat icon="edit" color="primary" @click="handleEdit(props.row.id)" />
-				<q-btn
-					no-caps
-					dense
-					icon="sym_o_info"
-					round
-					color="info"
-					glossy
-					:to="`/ugt/laporan/gt?config_id=${props.row.id}`"
-				/>
+				<q-btn no-caps dense icon="sym_o_info" round color="info" glossy :to="`/ugt/laporan/${props.row.id}`" />
 			</td>
 		</template>
 	</q-table>
@@ -136,10 +128,17 @@ const columns = [
 		sortable: false,
 	},
 	{
-		name: 'lapor',
-		label: 'Lapor',
+		name: 'gt_lapor',
+		label: 'GT Lapor',
 		align: 'center',
 		field: (row) => `${row.count_gt_lapor}/${row.count_gt}`,
+		sortable: false,
+	},
+	{
+		name: 'pjgt_lapor',
+		label: 'PJGT Lapor',
+		align: 'center',
+		field: (row) => `${row.count_pjgt_lapor}/${row.count_gt}`,
 		sortable: false,
 	},
 	{ name: 'locked', label: 'Terkunci', align: 'center', field: 'locked', sortable: false },

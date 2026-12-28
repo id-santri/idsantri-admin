@@ -15,6 +15,7 @@
 					<span class="tw:inline-block"> {{ val }} {{ unit }}</span>
 				</template>
 			</li>
+			<li class="text-caption" v-if="keterangan">&mdash; {{ keterangan }}</li>
 		</ul>
 	</li>
 </template>
@@ -40,10 +41,11 @@ const props = defineProps({
 		default: () => '',
 	},
 });
-
+const keterangan = computed(() => props.objLaporan?.keterangan);
 const laporan = computed(() => {
+	const { keterangan, ...rest } = props.objLaporan;
 	const map = Object.fromEntries(
-		Object.entries(props.objLaporan).map(([key, value]) => {
+		Object.entries(rest).map(([key, value]) => {
 			if (key == 'mck' || key == 'pjgt') {
 				key = key.toUpperCase();
 			} else {

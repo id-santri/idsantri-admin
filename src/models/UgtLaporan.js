@@ -1,8 +1,8 @@
 import ApiCrud from './ApiCrud.js';
 
-class UgtLaporanGt extends ApiCrud {
+class UgtLaporan extends ApiCrud {
 	constructor() {
-		super('ugt/laporan-gt');
+		super('ugt/laporan');
 	}
 
 	async getAllByGt(gt_id) {
@@ -13,4 +13,4 @@ class UgtLaporanGt extends ApiCrud {
 		return this.getAll({ params: { config_id } });
 	}
 }
-export default new UgtLaporanGt();
+export default new UgtLaporan();
