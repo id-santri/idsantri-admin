@@ -1,9 +1,9 @@
 export default [
 	{
 		ver: '1.8.0',
-		date: 'November 2026',
+		date: 'Januari 2027',
 		release: {
-			'Fitur Baru': ['Manajemen Laporan Guru Tugas'],
+			'Fitur Baru': ['release App GT dan PJGT', 'Manajemen Laporan GT dan PJGT'],
 		},
 	},
 	{
