@@ -63,16 +63,16 @@
 		</template>
 		<template #body-cell-nama_gt="props">
 			<td class="">
-				<q-badge :color="props.row.laporan_gt_id ? 'positive' : 'negative'" rounded class="q-mr-sm">
-					<q-icon :name="props.row.laporan_gt_id ? 'check' : 'close'" />
+				<q-badge :color="props.row.laporan_id__gt ? 'positive' : 'negative'" rounded class="q-mr-sm">
+					<q-icon :name="props.row.laporan_id__gt ? 'check' : 'close'" />
 				</q-badge>
 				{{ props.value }}
 			</td>
 		</template>
 		<template #body-cell-nama_pjgt="props">
 			<td class="">
-				<q-badge :color="props.row.laporan_pjgt_id ? 'positive' : 'negative'" rounded class="q-mr-sm">
-					<q-icon :name="props.row.laporan_pjgt_id ? 'check' : 'close'" />
+				<q-badge :color="props.row.laporan_id__pjgt ? 'positive' : 'negative'" rounded class="q-mr-sm">
+					<q-icon :name="props.row.laporan_id__pjgt ? 'check' : 'close'" />
 				</q-badge>
 				{{ props.value }}
 			</td>
@@ -146,7 +146,7 @@ const columns = [
 		name: 'is_lapor',
 		label: '!',
 		align: 'center',
-		field: (row) => !!row.laporan_gt_id || !!row.laporan_pjgt_id,
+		field: (row) => !!row.laporan_id__gt || !!row.laporan_id__pjgt,
 		sortable: false,
 	},
 ];
