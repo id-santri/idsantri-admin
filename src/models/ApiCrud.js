@@ -42,14 +42,6 @@ export default class ApiCrud extends Api {
 		return resData.data;
 	}
 
-	async getByConfigAndGt(config_id, gt_id) {
-		const resData = await this._apiGet({
-			endPoint: `${this._path}/config/${config_id}/gt/${gt_id}`,
-		});
-
-		return resData.data;
-	}
-
 	/**
 	 * Create a new record
 	 * @param {Object} options - Options object
