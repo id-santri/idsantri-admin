@@ -54,6 +54,7 @@
 		"pinia",
 		"swipeable",
 		"themify",
+		"unref",
 		"vueuse"
 	]
 }

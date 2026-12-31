@@ -7,7 +7,7 @@
 		>
 			<!-- GT -->
 			<q-card class="tw:w-full" flat bordered>
-				<q-card-section class="bg-green-7 no-padding">
+				<q-card-section class="bg-green-7 no-padding tw:h-12">
 					<q-toolbar class="">
 						<q-toolbar-title class="text-subtitle1 text-green-11"> Identitas GT </q-toolbar-title>
 						<q-btn
@@ -35,29 +35,40 @@
 
 			<!-- TABS -->
 			<q-card class="tw:w-full" flat bordered>
-				<q-card-section class="bg-green-7 no-padding">
-					<q-toolbar class="">
-						<q-toolbar-title class="text-subtitle1 text-green-11"> Data PJGT </q-toolbar-title>
-						<q-tabs no-caps class="bg-green-9 text-green-11" v-model="tab" dense>
-							<q-route-tab name="pjgt" :to="{ query: { tab: 'pjgt' } }" exact replace label="PJGT" />
-							<q-route-tab
-								name="laporan"
-								:to="{ query: { tab: 'laporan' } }"
-								exact
-								replace
-								label="Laporan"
-							/>
-						</q-tabs>
-					</q-toolbar>
-				</q-card-section>
+				<q-tabs
+					no-caps
+					class="bg-green-7 text-green-11 tw:h-12"
+					active-bg-color="green-9"
+					indicator-color="green-14"
+					v-model="tab"
+				>
+					<q-route-tab name="pjgt" :to="{ query: { tab: 'pjgt' } }" exact replace label="PJGT" />
+					<q-route-tab
+						name="laporan-gt"
+						:to="{ query: { tab: 'laporan-gt' } }"
+						exact
+						replace
+						label="Laporan GT"
+					/>
+					<q-route-tab
+						name="laporan-pjgt"
+						:to="{ query: { tab: 'laporan-pjgt' } }"
+						exact
+						replace
+						label="Laporan PJGT"
+					/>
+				</q-tabs>
 				<q-card-section class="q-pa-sm">
 					<q-tab-panels v-model="tab" animated>
 						<q-tab-panel name="pjgt" class="no-padding">
 							<TabPjgt :gt="gt" :loading="loading" />
 						</q-tab-panel>
 
-						<q-tab-panel name="laporan" class="no-padding">
-							<TabLaporan :gt-id="id" />
+						<q-tab-panel name="laporan-gt" class="no-padding">
+							<TabLaporan :gt-id="id" owner="gt" />
+						</q-tab-panel>
+						<q-tab-panel name="laporan-pjgt" class="no-padding">
+							<TabLaporan :gt-id="id" owner="pjgt" />
 						</q-tab-panel>
 					</q-tab-panels>
 				</q-card-section>

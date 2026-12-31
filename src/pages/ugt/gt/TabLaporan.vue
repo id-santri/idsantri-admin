@@ -39,7 +39,13 @@
 					</q-item-section>
 					<q-item-section avatar>
 						<template v-if="lapor.id">
-							<q-btn icon="info" round outline glossy :to="`/ugt/laporan/gt/${lapor.id}`" />
+							<q-btn
+								icon="info"
+								round
+								outline
+								glossy
+								:to="`/ugt/laporan/${lapor.config_id}/gt/${lapor.gt_id}`"
+							/>
 						</template>
 						<template v-else>
 							<q-btn icon="clear" round outline disable color="negative" />
@@ -52,7 +58,7 @@
 	<!-- <pre>{{ laporan[0] }}</pre> -->
 </template>
 <script setup>
-import UgtLaporanGt from 'src/models/UgtLaporanGt';
+import UgtLaporan from 'src/models/UgtLaporan';
 import { formatDate } from 'src/utils/format-date';
 import { masehiToHijriFormat } from 'src/utils/hijri';
 import { onMounted, ref } from 'vue';
@@ -62,21 +68,38 @@ const props = defineProps({
 		type: [Number, String],
 		required: true,
 	},
+	owner: {
+		type: String,
+		required: true,
+		default: 'gt',
+	},
 });
+
 const laporan = ref([]);
 const loading = ref(false);
+
 async function getLaporan() {
 	if (!props.gtId) return;
 	try {
 		loading.value = true;
-		const resData = await UgtLaporanGt.getAllByGt(props.gtId);
-		if (resData) {
-			laporan.value = resData.laporan;
+		let res = null;
+		if (props.owner == 'gt') {
+			res = await UgtLaporan.gt(props.gtId);
+			if (res) {
+				laporan.value = res.laporan_gt;
+			}
+		}
+		if (props.owner == 'pjgt') {
+			res = await UgtLaporan.pjgtByGt(props.gtId);
+			if (res) {
+				laporan.value = res.laporan_pjgt;
+			}
 		}
 	} finally {
 		loading.value = false;
 	}
 }
+
 onMounted(async () => {
 	await getLaporan();
 });

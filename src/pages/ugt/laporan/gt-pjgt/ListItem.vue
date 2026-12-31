@@ -1,6 +1,5 @@
 <template>
-	<li>
-		{{ title }}
+	<template v-if="laporan">
 		<ul class="">
 			<li v-for="(val, index) in laporan" :key="index" class="tw:flex tw:items-center tw:gap-2">
 				<span
@@ -15,20 +14,20 @@
 					<span class="tw:inline-block"> {{ val }} {{ unit }}</span>
 				</template>
 			</li>
+			<li class="text-caption" v-if="keterangan">&mdash; {{ keterangan }}</li>
 		</ul>
-	</li>
+	</template>
+	<template v-else>
+		<span class="text-italic text-caption">Tidak ada data</span>
+	</template>
 </template>
 <script setup>
 import { snakeToTitleCase } from 'src/utils/format-text';
 import { computed } from 'vue';
 
 const props = defineProps({
-	title: {
-		type: String,
-		default: '',
-	},
-	objLaporan: {
-		type: Object,
+	data: {
+		type: [Object, null],
 		default: () => ({}),
 	},
 	component: {
@@ -41,9 +40,16 @@ const props = defineProps({
 	},
 });
 
+const keterangan = computed(() => props.data?.keterangan || '');
+
 const laporan = computed(() => {
+	if (!props.data) {
+		return null;
+	}
+	const buang = ['keterangan'];
+	const hasil = Object.fromEntries(Object.entries(props.data).filter(([key]) => !buang.includes(key)));
 	const map = Object.fromEntries(
-		Object.entries(props.objLaporan).map(([key, value]) => {
+		Object.entries(hasil).map(([key, value]) => {
 			if (key == 'mck' || key == 'pjgt') {
 				key = key.toUpperCase();
 			} else {

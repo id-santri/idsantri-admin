@@ -12,15 +12,24 @@
 					</tr>
 					<tr>
 						<td class="text-italic text-caption">Melapor</td>
-						<td>{{ config.count_gt_lapor }}/{{ config.count_gt }}</td>
+						<td>
+							GT: {{ config.count_gt_lapor }}/{{ config.count_gt }} | PJGT:
+							{{ config.count_pjgt_lapor }}/{{ config.count_gt }}
+						</td>
 						<td class="text-italic text-caption">Status</td>
 						<td>
 							{{ config.locked ? 'Terkunci' : 'Terbuka' }}
 							<q-icon
 								:name="config.locked ? 'sym_o_lock' : 'sym_o_lock_open'"
-								class="q-ml-sm"
+								class="q-px-sm"
 								:color="config.locked ? 'negative' : 'positive'"
 							/>
+							<template v-if="config.status == 'not yet'">
+								<span class="tw:italic">(belum waktunya)</span>
+							</template>
+							<template v-if="config.status == 'passed'">
+								<span class="tw:italic">(sudah lewat)</span>
+							</template>
 						</td>
 					</tr>
 				</tbody>
@@ -52,41 +61,55 @@
 				/>
 			</td>
 		</template>
-		<template #body-cell-laporan_id="props">
+		<template #body-cell-nama_gt="props">
+			<td class="">
+				<q-badge :color="props.row.laporan_id__gt ? 'positive' : 'negative'" rounded class="q-mr-sm">
+					<q-icon :name="props.row.laporan_id__gt ? 'check' : 'close'" />
+				</q-badge>
+				{{ props.value }}
+			</td>
+		</template>
+		<template #body-cell-nama_pjgt="props">
+			<td class="">
+				<q-badge :color="props.row.laporan_id__pjgt ? 'positive' : 'negative'" rounded class="q-mr-sm">
+					<q-icon :name="props.row.laporan_id__pjgt ? 'check' : 'close'" />
+				</q-badge>
+				{{ props.value }}
+			</td>
+		</template>
+		<template #body-cell-is_lapor="props">
 			<td class="text-center">
+				<!-- <pre>{{ props.value }}</pre> -->
 				<q-btn
 					no-caps
 					dense
 					outline
 					round
-					:glossy="!!props.row.laporan_id"
-					:disable="!props.row.laporan_id"
+					:glossy="!!props.value"
+					:disable="!props.value"
 					class="q-px-sm"
-					:icon="props.row.laporan_id ? 'info' : 'clear'"
-					:color="props.row.laporan_id ? 'info' : 'negative'"
-					:to="`/ugt/laporan/gt/${props.row.laporan_id}`"
+					:icon="props.value ? 'info' : 'clear'"
+					:color="props.value ? 'info' : 'negative'"
+					:to="`/ugt/laporan/${props.row.config_id}/gt/${props.row.gt_id}`"
 				/>
 			</td>
 		</template>
 	</q-table>
 </template>
 <script setup>
-import UgtLaporanGt from 'src/models/UgtLaporanGt';
-import { formatDate } from 'src/utils/format-date';
-import { masehiToHijriFormat } from 'src/utils/hijri';
-import { ref, watch } from 'vue';
+import UgtLaporan from 'src/models/UgtLaporan';
+import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
 const laporan = ref([]);
 const config = ref({});
-const { query } = useRoute();
-const refQuery = ref(query?.config_id ?? '');
+const { params } = useRoute();
 const loading = ref(false);
 
 async function getLaporan(config_id) {
 	try {
 		loading.value = true;
-		const response = await UgtLaporanGt.getAllByConfig(config_id);
+		const response = await UgtLaporan.getAllByConfig(config_id);
 		// console.log(response);
 		if (response) {
 			laporan.value = response.laporan;
@@ -97,41 +120,35 @@ async function getLaporan(config_id) {
 	}
 }
 
-watch(
-	refQuery,
-	(val) => {
-		getLaporan(val);
-	},
-	{ immediate: true },
-);
+onMounted(async () => {
+	await getLaporan(params?.config_id);
+});
 
 const columns = [
-	{ name: 'gt_id', label: 'ID GT', align: 'center', field: 'gt_id', sortable: false },
+	{ name: 'gt_id', label: 'ID', align: 'center', field: 'gt_id', sortable: false },
 	{
-		name: 'nama',
+		name: 'nama_gt',
 		label: 'Nama GT',
 		align: 'left',
 		field: (row) => `${row.nama} (${row.santri_id})`,
 		sortable: false,
 	},
 	{
-		name: 'pjgt_nama',
+		name: 'nama_pjgt',
 		label: 'Nama PJGT',
 		align: 'left',
 		field: (row) => `${row.pjgt_nama} (${row.pjgt_id})`,
 		sortable: false,
 	},
-	{ name: 'wilayah', label: 'Wilayah', align: 'left', field: 'pjgt_wilayah', sortable: false },
+	{ name: 'wilayah', label: 'Wilayah', align: 'left', field: 'pjgt_wilayah', sortable: true },
+
 	{
-		name: 'tgl_lapor',
-		label: 'Tanggal Lapor',
-		align: 'left',
+		name: 'is_lapor',
+		label: '!',
+		align: 'center',
+		field: (row) => !!row.laporan_id__gt || !!row.laporan_id__pjgt,
 		sortable: false,
-		// field: 'tgl_lapor',
-		field: (row) =>
-			row.tgl_lapor ? formatDate(row.tgl_lapor, 'dd-MM-yyyy') + '|' + masehiToHijriFormat(row.tgl_lapor) : '-',
 	},
-	{ name: 'laporan_id', label: 'Lapor', align: 'center', field: 'laporan_id', sortable: false },
 ];
 </script>
 <style lang=""></style>
